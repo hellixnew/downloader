@@ -1,0 +1,13 @@
+/* public/style.css */
+/* Gaya untuk membuat radio button terlihat seperti kotak klik */
+.platform-radio input:checked + .icon-box {
+    border: 2px solid currentColor;
+    background-color: currentColor;
+    color: white !important;
+}
+
+/* Penyesuaian warna teks saat aktif berdasarkan warna parent */
+.platform-radio:nth-child(1) input:checked + .icon-box { background-color: #ef4444; border-color: #ef4444; }
+.platform-radio:nth-child(2) input:checked + .icon-box { background-color: #ec4899; border-color: #ec4899; }
+.platform-radio:nth-child(3) input:checked + .icon-box { background-color: #3b82f6; border-color: #3b82f6; }
+.platform-radio:nth-child(4) input:checked + .icon-box { background-color: #1f2937; border-color: #1f2937; }
