@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hellix Downloader Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/public/style.css">
+</head>
+<body class="min-h-screen bg-gradient-to-br from-indigo-900 via-purple-900 to-black text-white font-sans flex flex-col items-center p-4 md:p-10 relative overflow-x-hidden">
+
+    <!-- Efek Cahaya Latar -->
+    <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-purple-600 rounded-full mix-blend-multiply filter blur-[128px] opacity-50 animate-blob"></div>
+    <div class="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-blue-600 rounded-full mix-blend-multiply filter blur-[128px] opacity-50 animate-blob animation-delay-2000"></div>
+
+    <!-- Header -->
+    <header class="z-10 mb-10 text-center">
+        <h1 class="text-4xl md:text-5xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500 mb-2">
+            Hellix Downloader
+        </h1>
+        <p class="text-gray-300">Unduh video dari sosial media favoritmu dengan kualitas terbaik.</p>
+    </header>
+
+    <!-- Main Card (dengan efek Tilt) -->
+    <main class="z-10 w-full max-w-2xl" id="tilt-card" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.2">
+        <div class="glass-card rounded-2xl p-6 md:p-8 shadow-2xl border border-white/10">
+            
+            <form id="downloadForm" class="space-y-6">
+                <!-- Platform Selection (Otomatis berubah) -->
+                <div class="grid grid-cols-4 gap-2 md:gap-4">
+                    <label class="platform-btn group">
+                        <input type="radio" name="platform" value="yt" class="peer hidden">
+                        <div class="p-3 md:p-4 rounded-xl border border-gray-600/50 bg-white/5 peer-checked:bg-red-500/20 peer-checked:border-red-500 peer-checked:text-red-400 transition-all text-center cursor-pointer hover:bg-white/10">
+                            <i class="fab fa-youtube text-2xl mb-1"></i>
+                            <div class="text-xs font-semibold hidden md:block">YouTube</div>
+                        </div>
+                    </label>
+                    <label class="platform-btn group">
+                        <input type="radio" name="platform" value="ig" class="peer hidden">
+                        <div class="p-3 md:p-4 rounded-xl border border-gray-600/50 bg-white/5 peer-checked:bg-pink-500/20 peer-checked:border-pink-500 peer-checked:text-pink-400 transition-all text-center cursor-pointer hover:bg-white/10">
+                            <i class="fab fa-instagram text-2xl mb-1"></i>
+                            <div class="text-xs font-semibold hidden md:block">Instagram</div>
+                        </div>
+                    </label>
+                    <label class="platform-btn group">
+                        <input type="radio" name="platform" value="fb" class="peer hidden">
+                        <div class="p-3 md:p-4 rounded-xl border border-gray-600/50 bg-white/5 peer-checked:bg-blue-500/20 peer-checked:border-blue-500 peer-checked:text-blue-400 transition-all text-center cursor-pointer hover:bg-white/10">
+                            <i class="fab fa-facebook text-2xl mb-1"></i>
+                            <div class="text-xs font-semibold hidden md:block">Facebook</div>
+                        </div>
+                    </label>
+                    <label class="platform-btn group">
+                        <input type="radio" name="platform" value="tw" class="peer hidden">
+                        <div class="p-3 md:p-4 rounded-xl border border-gray-600/50 bg-white/5 peer-checked:bg-gray-300/20 peer-checked:border-gray-300 peer-checked:text-white transition-all text-center cursor-pointer hover:bg-white/10">
+                            <i class="fa-brands fa-x-twitter text-2xl mb-1"></i>
+                            <div class="text-xs font-semibold hidden md:block">X (Twitter)</div>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- Input Box -->
+                <div class="relative group">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <i class="fas fa-link text-gray-400 group-focus-within:text-purple-400 transition-colors"></i>
+                    </div>
+                    <input type="url" id="urlInput" placeholder="Paste link video di sini..." required
+                        class="w-full pl-11 pr-4 py-4 bg-black/40 border border-gray-600/50 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none text-white placeholder-gray-400 transition-all backdrop-blur-sm">
+                </div>
+
+                <!-- Submit Button dengan Animasi Loading -->
+                <button type="submit" id="submitBtn" class="w-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white font-bold py-4 px-6 rounded-xl transition-all transform hover:scale-[1.02] shadow-lg shadow-purple-500/30 flex justify-center items-center gap-2">
+                    <span id="btnText">Proses Video</span>
+                    <i id="btnIcon" class="fas fa-bolt"></i>
+                    <i id="loadingIcon" class="fas fa-circle-notch fa-spin hidden"></i>
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Tempat Hasil Render -->
+    <div id="resultContainer" class="z-10 w-full max-w-2xl mt-8"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <script src="/public/script.js"></script>
+</body>
+</html>
