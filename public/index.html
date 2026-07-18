@@ -1,0 +1,102 @@
+<!-- public/index.html -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hellix Downloader</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans min-h-screen flex flex-col justify-between">
+
+    <!-- Header -->
+    <header class="bg-indigo-600 text-white shadow-md">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold flex items-center gap-2">
+                <i class="fas fa-cloud-download-alt"></i> Hellix Downloader
+            </h1>
+            <p class="text-sm opacity-80 hidden md:block">YouTube, Instagram, Facebook, Twitter</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-4 py-8 max-w-3xl">
+        
+        <!-- Input Section -->
+        <div class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+            <h2 class="text-center text-xl md:text-2xl font-semibold mb-6 text-gray-700">Unduh Video Favorit Anda</h2>
+            
+            <form id="downloadForm" class="space-y-4">
+                <!-- Pilihan Platform -->
+                <div class="flex justify-center gap-4 mb-4 flex-wrap">
+                    <label class="platform-radio">
+                        <input type="radio" name="platform" value="yt" checked class="hidden">
+                        <div class="icon-box bg-red-100 text-red-600 hover:bg-red-200 cursor-pointer p-4 rounded-lg flex flex-col items-center gap-2 transition">
+                            <i class="fab fa-youtube text-2xl"></i>
+                            <span class="text-sm font-medium">YouTube</span>
+                        </div>
+                    </label>
+                    <label class="platform-radio">
+                        <input type="radio" name="platform" value="ig" class="hidden">
+                        <div class="icon-box bg-pink-100 text-pink-600 hover:bg-pink-200 cursor-pointer p-4 rounded-lg flex flex-col items-center gap-2 transition">
+                            <i class="fab fa-instagram text-2xl"></i>
+                            <span class="text-sm font-medium">Instagram</span>
+                        </div>
+                    </label>
+                    <label class="platform-radio">
+                        <input type="radio" name="platform" value="fb" class="hidden">
+                        <div class="icon-box bg-blue-100 text-blue-600 hover:bg-blue-200 cursor-pointer p-4 rounded-lg flex flex-col items-center gap-2 transition">
+                            <i class="fab fa-facebook text-2xl"></i>
+                            <span class="text-sm font-medium">Facebook</span>
+                        </div>
+                    </label>
+                    <label class="platform-radio">
+                        <input type="radio" name="platform" value="tw" class="hidden">
+                        <div class="icon-box bg-gray-100 text-gray-800 hover:bg-gray-200 cursor-pointer p-4 rounded-lg flex flex-col items-center gap-2 transition">
+                            <i class="fa-brands fa-x-twitter text-2xl"></i>
+                            <span class="text-sm font-medium">X (Twitter)</span>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- Input URL -->
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i class="fas fa-link text-gray-400"></i>
+                    </div>
+                    <input type="url" id="urlInput" placeholder="Tempel URL video di sini..." required
+                        class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition">
+                </div>
+
+                <!-- Tombol Submit -->
+                <button type="submit" id="submitBtn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-lg transition flex justify-center items-center gap-2">
+                    <span>Proses URL</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loadingState" class="hidden mt-8 flex flex-col items-center">
+            <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-indigo-600 mb-2"></div>
+            <p class="text-gray-600">Sedang mengambil data...</p>
+        </div>
+
+        <!-- Result Section -->
+        <div id="resultContainer" class="hidden mt-8 bg-white rounded-xl shadow-lg p-6 md:p-8">
+            <!-- Hasil akan dirender oleh JavaScript -->
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white text-center py-4 mt-8">
+        <p class="text-sm">&copy; 2026 Hellix Downloader. Dibuat dengan <i class="fas fa-heart text-red-500"></i></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
